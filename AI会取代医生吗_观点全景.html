@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI会取代医生吗？—— 全网观点全景</title>
+<style>
+  :root {
+    --crimson: #9D2235;
+    --crimson-dark: #7A1A2A;
+    --gold: #CFB991;
+    --gold-light: #E8DCC5;
+    --dark: #333333;
+    --gray: #595757;
+    --light-bg: #FAF8F5;
+    --white: #FFFFFF;
+    --red-card-bg: #2A0A0E;
+    --blue-accent: #6B8FBF;
+    --green-accent: #5AAF8C;
+    --orange-accent: #D4855C;
+    --purple-accent: #9B7DB8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--light-bg);
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  /* === HERO SECTION === */
+  .hero {
+    background: linear-gradient(135deg, var(--crimson-dark) 0%, var(--crimson) 50%, var(--crimson-dark) 100%);
+    color: var(--white);
+    padding: 48px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .hero h1 {
+    font-size: 2.4em;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .hero .subtitle {
+    font-size: 1.15em;
+    color: var(--gold-light);
+    font-weight: 400;
+  }
+  .hero .meta {
+    margin-top: 16px;
+    font-size: 0.85em;
+    opacity: 0.7;
+  }
+
+  /* === VS BANNER === */
+  .vs-banner {
+    background: var(--white);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .vs-card {
+    flex: 1;
+    max-width: 420px;
+    padding: 20px 24px;
+    border-radius: 12px;
+    background: var(--red-card-bg);
+    color: var(--white);
+    position: relative;
+  }
+  .vs-card .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75em;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .vs-card激进 .tag { background: #FF6B6B; }
+  .vs-card保守 .tag { background: var(--blue-accent); }
+  .vs-card .quote {
+    font-size: 1.3em;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .vs-card .author {
+    font-size: 0.85em;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .vs-card .source {
+    font-size: 0.75em;
+    color: #999;
+    margin-top: 2px;
+  }
+  .vs-badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--white);
+    font-size: 1.6em;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 4px rgba(207,185,145,0.3);
+  }
+
+  /* === SECTION STYLES === */
+  .section {
+    padding: 36px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-size: 1.5em;
+    font-weight: 800;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  /* === OPINION CARDS === */
+  .opinion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .opinion-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    border-left: 4px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .opinion-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .opinion-card.激进 { border-left-color: #E74C3C; }
+  .opinion-card.主流 { border-left-color: var(--orange-accent); }
+  .opinion-card.乐观 { border-left-color: var(--green-accent); }
+
+  .opinion-card .person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .opinion-card .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1em;
+    color: white;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  .opinion-card.激进 .avatar { background: linear-gradient(135deg, #E74C3C, #C0392B); }
+  .opinion-card.主流 .avatar { background: linear-gradient(135deg, var(--orange-accent), #B8703E); }
+  .opinion-card.乐观 .avatar { background: linear-gradient(135deg, var(--green-accent), #3D8B6E); }
+
+  .opinion-card .person-info .name {
+    font-weight: 700;
+    font-size: 1.05em;
+  }
+  .opinion-card .person-info .role {
+    font-size: 0.78em;
+    color: var(--gray);
+  }
+  .opinion-card .viewpoint {
+    font-size: 1.0em;
+    color: var(--dark);
+    margin-bottom: 10px;
+    line-height: 1.55;
+  }
+  .opinion-card .viewpoint em {
+    color: var(--crimson);
+    font-style: normal;
+    font-weight: 600;
+  }
+  .opinion-card .meta-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75em;
+    color: #999;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+  .opinion-card .meta-info a {
+    color: var(--blue-accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .opinion-card .meta-info a:hover { text-decoration: underline; }
+
+  /* === MEDIA SECTION === */
+  .media-section {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+  .media-list {
+    list-style: none;
+  }
+  .media-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .media-list li:last-child { border-bottom: none; }
+  .media-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.72em;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .media-cn { background: var(--crimson); }
+  .media-en { background: var(--blue-accent); }
+  .media-academic { background: var(--purple-accent); }
+  .media-list .media-title {
+    font-weight: 600;
+    font-size: 0.95em;
+    margin-bottom: 2px;
+  }
+  .media-list .media-date {
+    font-size: 0.78em;
+    color: #999;
+  }
+  .media-list .media-link {
+    margin-left: auto;
+    font-size: 0.78em;
+    color: var(--blue-accent);
+    text-decoration: none;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  .media-list .media-link:hover { text-decoration: underline; }
+
+  /* === SUMMARY === */
+  .summary-box {
+    background: linear-gradient(135deg, var(--red-card-bg), #3D1520);
+    border-radius: 12px;
+    padding: 28px 32px;
+    color: var(--white);
+    margin-top: 20px;
+  }
+  .summary-box h3 {
+    color: var(--gold);
+    font-size: 1.2em;
+    margin-bottom: 16px;
+  }
+  .camp-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .camp-item {
+    padding: 16px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+  }
+  .camp-item h4 {
+    font-size: 1em;
+    margin-bottom: 8px;
+  }
+  .camp-item.激进 h4 { color: #FF6B6B; }
+  .camp-item.主流 h4 { color: var(--gold); }
+  .camp-item.乐观 h4 { color: #7ED6A8; }
+  .camp-item p {
+    font-size: 0.88em;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.55;
+  }
+
+  .conclusion {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: rgba(207,185,145,0.15);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    font-size: 1em;
+    color: var(--gold-light);
+    line-height: 1.7;
+  }
+
+  /* === FOOTER === */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 0.78em;
+    color: #bbb;
+    border-top: 1px solid #eee;
+  }
+
+  /* === NAV TABS === */
+  .nav-tabs {
+    background: var(--white);
+    padding: 0 40px;
+    border-bottom: 2px solid #f0f0f0;
+    display: flex;
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-tab {
+    padding: 12px 20px;
+    font-size: 0.92em;
+    font-weight: 600;
+    color: var(--gray);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-tab:hover { color: var(--crimson); }
+  .nav-tab.active {
+    color: var(--crimson);
+    border-bottom-color: var(--crimson);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .hero { padding: 32px 20px; }
+    .hero h1 { font-size: 1.6em; }
+    .vs-banner { flex-direction: column; padding: 20px; }
+    .vs-card { max-width: 100%; }
+    .section { padding: 24px 16px; }
+    .opinion-grid { grid-template-columns: 1fr; }
+    .nav-tabs { padding: 0 16px; overflow-x: auto; }
+  }
+
+  /* Print friendly */
+  @media print {
+    .nav-tabs { display: none; }
+    .opinion-card:hover { transform: none; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>AI 会取代医生吗？</h1>
+  <div class="subtitle">大数据 & 人工智能技术冲击下的医学未来 —— 全网观点全景</div>
+  <div class="meta">天津医科大学 ·《智慧医疗》第二章 · 医学大数据技术与应用 · 2026.03.30</div>
+</div>
+
+<!-- VS BANNER -->
+<div class="vs-banner">
+  <div class="vs-card vs-card激进">
+    <span class="tag">⚡ 激进派</span>
+    <div class="quote">"3年内，AI将取代外科医生"</div>
+    <div class="author">埃隆·马斯克 (Elon Musk)</div>
+    <div class="source">Tesla/SpaceX CEO · 2026年1月</div>
+  </div>
+  <div class="vs-badge">VS</div>
+  <div class="vs-card vs-card保守">
+    <span class="tag">🛡️ 保守派</span>
+    <div class="quote">"我拒绝把AI引入病历系统！"</div>
+    <div class="author">张文宏</div>
+    <div class="source">国家传染病医学中心主任 · 2026年1月</div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <a class="nav-tab active" href="#激进派">🔴 激进派：取代论</a>
+  <a class="nav-tab" href="#主流派">🟡 主流派：辅助论</a>
+  <a class="nav-tab" href="#乐观派">🟢 乐观派：增强论</a>
+  <a class="nav-tab" href="#媒体报道">📰 媒体报道</a>
+  <a class="nav-tab" href="#总结">📋 总结</a>
+</div>
+
+<!-- ==================== 激进派 ==================== -->
+<div class="section" id="激进派">
+  <div class="section-title">
+    <span class="icon" style="background:linear-gradient(135deg,#E74C3C,#C0392B)">🔴</span>
+    立场一：认为AI将取代医生
+  </div>
+  <div class="opinion-grid">
+
+    <div class="opinion-card 激进">
+      <div class="person">
+        <div class="avatar">EM</div>
+        <div class="person-info">
+          <div class="name">埃隆·马斯克 (Elon Musk)</div>
+          <div class="role">Tesla / SpaceX CEO</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>"3年后AI将取代外科医生"</em>；达芬奇手术机器人配合AI系统，已在很多外科手术中展现惊人实力。</div>
+      <div class="meta-info">
+        <span>2026年1月 · 公开访谈</span>
+        <a href="https://www.163.com/dy/article/KJ88HH3A05434Z5U.html" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+    <div class="opinion-card 激进">
+      <div class="person">
+        <div class="avatar">张</div>
+        <div class="person-info">
+          <div class="name">张宇燕</div>
+          <div class="role">中国社科院学部委员</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>"多数中国顶级外科医生认为，外科医生这个岗位将被AI淘汰"</em>。随着AI对蛋白质、基因结构的全部预测，以后人就不得病了，即便得病也是在蛋白质和基因层面治疗。</div>
+      <div class="meta-info">
+        <span>2024.11.30 · CMF年度论坛</span>
+        <a href="https://finance.sina.com.cn/hy/hyjz/2024-11-30/doc-incxvier1016030.shtml" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+    <div class="opinion-card 激进">
+      <div class="person">
+        <div class="avatar">GH</div>
+        <div class="person-info">
+          <div class="name">Geoffrey Hinton</div>
+          <div class="role">深度学习之父 · 诺贝尔物理学奖</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>"5-10年内深度学习将使放射科作为一个专科整体过时"</em>。放射科医生面临的不是AI辅助，而是彻底替代。</div>
+      <div class="meta-info">
+        <span>2016年预言 · 持续坚持</span>
+        <a href="https://pubs.rsna.org/doi/10.1148/ryai.2019190058" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+    <div class="opinion-card 激进">
+      <div class="person">
+        <div class="avatar">VK</div>
+        <div class="person-info">
+          <div class="name">Vinod Khosla</div>
+          <div class="role">Sun联合创始人 · 知名风投</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>"Technology will replace 80% of what doctors do"</em>。技术将取代80%的医生工作，这是最早、最有影响力的"取代论"。</div>
+      <div class="meta-info">
+        <span>2012.09 · TechCrunch Disrupt</span>
+        <a href="https://texoventures.com/wp-content/uploads/2013/07/Khosla-says-technology-will-replace-80-percent-of-doctors-090212.pdf" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+    <div class="opinion-card 激进">
+      <div class="person">
+        <div class="avatar">潘</div>
+        <div class="person-info">
+          <div class="name">潘曙明</div>
+          <div class="role">上海新华医院副院长</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>"放射科+AI将取代外科医生"</em>。新一代达芬奇手术机器人已经非常灵巧，如果和放射影像以及AI融合，取代外科医生并非没有可能。</div>
+      <div class="meta-info">
+        <span>2017年 · 医疗AI大会</span>
+        <a href="https://www.cn-healthcare.com/api/third/article/497037" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+    <div class="opinion-card 激进">
+      <div class="person">
+        <div class="avatar">孟</div>
+        <div class="person-info">
+          <div class="name">孟庆虎</div>
+          <div class="role">加拿大工程院院士</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>"仿生机器人医生终将到来"</em>，需5-15年技术攻坚，手术机器人将在精度和稳定性上超越人类。</div>
+      <div class="meta-info">
+        <span>2025年9月</span>
+        <a href="https://www.sohu.com/a/935202795_121715336" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== 主流派 ==================== -->
+<div class="section" id="主流派" style="background:var(--white);">
+  <div class="section-title">
+    <span class="icon" style="background:linear-gradient(135deg,var(--orange-accent),#B8703E)">🟡</span>
+    立场二：AI辅助但不会取代
+  </div>
+  <div class="opinion-grid">
+
+    <div class="opinion-card 主流">
+      <div class="person">
+        <div class="avatar">张</div>
+        <div class="person-info">
+          <div class="name">张文宏</div>
+          <div class="role">国家传染病医学中心主任</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>"在我们医院，我拒绝把AI引入病历系统！"</em> 担忧AI依赖导致医生去技能化；AI辅助可以，但不能替代临床训练和经验积累。</div>
+      <div class="meta-info">
+        <span>2026.01 · 高山书院论坛</span>
+        <a href="https://m.thepaper.cn/newsDetail_forward_32382325" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+    <div class="opinion-card 主流">
+      <div class="person">
+        <div class="avatar">杨</div>
+        <div class="person-info">
+          <div class="name">杨正林</div>
+          <div class="role">中科院院士 · 四川省人民医院党委书记</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>"AI再聪明，也只是医生的参谋和助手"</em>。不拥抱AI的医生将来工作堪忧，但AI不能也不应取代医生的判断和责任。</div>
+      <div class="meta-info">
+        <span>2026.03 · 全国两会</span>
+        <a href="https://finance.sina.com.cn/tech/roll/2026-03-10/doc-inhqpaeq0008649.shtml" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+    <div class="opinion-card 主流">
+      <div class="person">
+        <div class="avatar">王</div>
+        <div class="person-info">
+          <div class="name">王拥军</div>
+          <div class="role">中科院院士 · 天坛医院院长</div>
+        </div>
+      </div>
+      <div class="viewpoint">AI不会完全取代医生，而是临床工作的补充。医学需要人文关怀，机器无法替代医患之间的信任关系。</div>
+      <div class="meta-info">
+        <span>2024.09</span>
+        <a href="https://news.qq.com/rain/a/20240905A08WH100" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+    <div class="opinion-card 主流">
+      <div class="person">
+        <div class="avatar">葛</div>
+        <div class="person-info">
+          <div class="name">葛均波</div>
+          <div class="role">中科院院士 · 中山医院心内科主任</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>"教会AI像顶尖医生一样思考"</em>。AI不会取代医生，但能超越人类双手的物理极限，在手术精度上提供帮助。</div>
+      <div class="meta-info">
+        <span>2025.02</span>
+        <a href="https://finance.sina.com.cn/jjxw/2025-02-26/doc-inemvnmc8705746.shtml" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+    <div class="opinion-card 主流">
+      <div class="person">
+        <div class="avatar">ET</div>
+        <div class="person-info">
+          <div class="name">Eric Topol</div>
+          <div class="role">美国顶尖心脏病学家 · 著作《Deep Medicine》</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>"AI将赋能医生而非取代"</em>。让医疗回归"人性化"——AI处理数据和模式识别，医生专注于患者沟通和共情。</div>
+      <div class="meta-info">
+        <span>2019年 · 著作</span>
+        <a href="https://drerictopol.com/portfolio/deep-medicine/" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+    <div class="opinion-card 主流">
+      <div class="person">
+        <div class="avatar">钱</div>
+        <div class="person-info">
+          <div class="name">钱菊英</div>
+          <div class="role">复旦中山医院副院长</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>"AI大模型还不是医疗行为的执行者，无法承担医疗责任"</em>。在法律和伦理框架完善之前，AI只能作为辅助工具。</div>
+      <div class="meta-info">
+        <span>2025年</span>
+        <a href="https://www.163.com/dy/article/K0E7VOL90519DDQ2.html" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== 乐观派 ==================== -->
+<div class="section" id="乐观派">
+  <div class="section-title">
+    <span class="icon" style="background:linear-gradient(135deg,var(--green-accent),#3D8B6E)">🟢</span>
+    立场三：AI增强能力，全面拥抱
+  </div>
+  <div class="opinion-grid">
+
+    <div class="opinion-card 乐观">
+      <div class="person">
+        <div class="avatar">乔</div>
+        <div class="person-info">
+          <div class="name">乔杰</div>
+          <div class="role">中国工程院院士</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>"数字技术延伸了医生的'眼睛'与'大脑'"</em>，打破优质医疗资源的地域壁垒，让基层患者也能享受顶尖诊疗。</div>
+      <div class="meta-info">
+        <span>2025.11 · 数字中国峰会</span>
+        <a href="https://www.digitalchina.gov.cn/2025/xwzx/qwfb/202511/t20251126_5236573.htm" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+    <div class="opinion-card 乐观">
+      <div class="person">
+        <div class="avatar">董</div>
+        <div class="person-info">
+          <div class="name">董家鸿</div>
+          <div class="role">中国工程院院士 · 清华临床医学院院长</div>
+        </div>
+      </div>
+      <div class="viewpoint"><em>未来手术室将是"人机共智空间"</em>。AI是医生的超级助手，两者深度协同将重新定义外科手术。</div>
+      <div class="meta-info">
+        <span>2026.03</span>
+        <a href="https://www3.xinhuanet.com/tech/20260321/f361b6bad5764456b0cae01ac15e3da0/c.html" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+    <div class="opinion-card 乐观">
+      <div class="person">
+        <div class="avatar">N</div>
+        <div class="person-info">
+          <div class="name">Nature</div>
+          <div class="role">顶级学术期刊</div>
+        </div>
+      </div>
+      <div class="viewpoint">AI有潜力变革医疗，但关键是数据质量与证据支撑。在数据治理到位的前提下，AI将成为医疗体系的核心基础设施。</div>
+      <div class="meta-info">
+        <span>2024.04</span>
+        <a href="https://www.nature.com/articles/s41746-024-01097-6" target="_blank">查看来源 →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== 媒体报道 ==================== -->
+<div class="section" id="媒体报道" style="background:var(--white);">
+  <div class="section-title">
+    <span class="icon" style="background:linear-gradient(135deg,var(--dark),#555)">📰</span>
+    权威媒体深度报道
+  </div>
+  <div class="media-section">
+    <ul class="media-list">
+      <li>
+        <span class="media-badge media-cn">央视网</span>
+        <div>
+          <div class="media-title">"AI医生上线，可以完全取代人类医生吗？"</div>
+          <div class="media-date">2025.02</div>
+        </div>
+        <a class="media-link" href="https://news.cctv.com/2025/02/28/ARTIfuZIZLNb2Dd71Q5UqgE2250228.shtml" target="_blank">原文 →</a>
+      </li>
+      <li>
+        <span class="media-badge media-cn">新华社</span>
+        <div>
+          <div class="media-title">"AI医生'转正'还有多少关要闯"</div>
+          <div class="media-date">2025.09</div>
+        </div>
+        <a class="media-link" href="https://www.xinhuanet.com/liangzi/20250925/9884da26551d431bb3023ba4acc54ad2/c.html" target="_blank">原文 →</a>
+      </li>
+      <li>
+        <span class="media-badge media-cn">新华社</span>
+        <div>
+          <div class="media-title">"'医学+AI'视角看健康中国新图景"</div>
+          <div class="media-date">2025.11</div>
+        </div>
+        <a class="media-link" href="https://www.news.cn/politics/20251111/b3f5a8322c194bb9800ded7d465b5dbf/c.html" target="_blank">原文 →</a>
+      </li>
+      <li>
+        <span class="media-badge media-cn">澎湃新闻</span>
+        <div>
+          <div class="media-title">"张文宏称拒绝将AI引入医院病历系统"</div>
+          <div class="media-date">2026.01</div>
+        </div>
+        <a class="media-link" href="https://m.thepaper.cn/newsDetail_forward_32382325" target="_blank">原文 →</a>
+      </li>
+      <li>
+        <span class="media-badge media-cn">第一财经</span>
+        <div>
+          <div class="media-title">"AI三年后取代外科医生？马斯克暴论被证伪"</div>
+          <div class="media-date">2026.03</div>
+        </div>
+        <a class="media-link" href="https://www.yicai.com/news/103108620.html" target="_blank">原文 →</a>
+      </li>
+      <li>
+        <span class="media-badge media-en">AP News</span>
+        <div>
+          <div class="media-title">"Will AI replace doctors who read X-rays?"</div>
+          <div class="media-date">2024.05</div>
+        </div>
+        <a class="media-link" href="https://apnews.com/article/ai-algorithms-chatgpt-doctors-radiologists-3bc95db51a41469c390b0f1f48c7dd4e" target="_blank">原文 →</a>
+      </li>
+      <li>
+        <span class="media-badge media-en">CNN</span>
+        <div>
+          <div class="media-title">"AI is already being used in your doctor's office"</div>
+          <div class="media-date">2025.03</div>
+        </div>
+        <a class="media-link" href="https://www.cnn.com/2025/03/27/health/artificial-intelligence-diagnosis-technology-wellness" target="_blank">原文 →</a>
+      </li>
+      <li>
+        <span class="media-badge media-en">New Scientist</span>
+        <div>
+          <div class="media-title">"Is AI finally ready to replace your doctor?"</div>
+          <div class="media-date">2024.12</div>
+        </div>
+        <a class="media-link" href="https://www.newscientist.com/article/2461549-is-ai-finally-ready-to-replace-your-doctor/" target="_blank">原文 →</a>
+      </li>
+      <li>
+        <span class="media-badge media-academic">Science子刊</span>
+        <div>
+          <div class="media-title">"AI systems are likely to replace clinical decision making within our lifetimes"</div>
+          <div class="media-date">2024.09</div>
+        </div>
+        <a class="media-link" href="https://www.sciencedirect.com/science/article/pii/S2514664524015686" target="_blank">原文 →</a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 总结 ==================== -->
+<div class="section" id="总结">
+  <div class="section-title">
+    <span class="icon" style="background:linear-gradient(135deg,var(--crimson),var(--crimson-dark))">📋</span>
+    总结与启示
+  </div>
+  <div class="summary-box">
+    <h3>📌 这个议题目前没有定论，大致分三个阵营：</h3>
+    <div class="camp-list">
+      <div class="camp-item 激进">
+        <h4>🔴 激进派（5-15年取代论）</h4>
+        <p>马斯克、张宇燕、Hinton、Khosla等人认为AI将大幅甚至完全取代医生，尤其中高重复性科室（放射、病理、皮肤科）。</p>
+      </div>
+      <div class="camp-item 主流">
+        <h4>🟡 主流派（辅助论）</h4>
+        <p>张文宏、杨正林、葛均波、Topol等人认为AI是辅助工具、参谋助手，不会取代，但不用AI的医生会被淘汰。</p>
+      </div>
+      <div class="camp-item 乐观">
+        <h4>🟢 乐观派（增强论）</h4>
+        <p>乔杰、董家鸿等人认为AI让医生更强，"人机共智"是未来方向，技术是能力的延伸而非替代。</p>
+      </div>
+    </div>
+    <div class="conclusion">
+      💡 <strong>课程核心观点</strong>：<br>
+      ① <strong>AI不会取代医生，但会用AI的医生会取代不会用的医生</strong><br>
+      ② <strong>数据是新时期的"听诊器"</strong><br>
+      ③ <strong>技术进步让医生回归"医者仁心"</strong>——有更多时间陪伴患者<br><br>
+      正如 Eric Topol 所言：<em>"AI的最大价值不是让医生更高效，而是让医疗回归人性化。"</em>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  天津医科大学 ·《智慧医疗》第二章 · 医学大数据技术与应用 · 2026年3月30日<br>
+  授课教师：张玉明 · 联通（天津）产业互联网有限公司 数智研发部
+</div>
+
+<script>
+// Smooth scroll for nav tabs
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Highlight active tab on scroll
+const sections = ['激进派', '主流派', '乐观派', '媒体报道', '总结'];
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const section = document.getElementById(id);
+    if (section) {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= 120) current = id;
+    }
+  });
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.classList.toggle('active', tab.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+
+</body>
+</html>
